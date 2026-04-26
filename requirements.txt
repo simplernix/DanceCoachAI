@@ -1,0 +1,28 @@
+# Dance Coach AI — Python dependencies
+# Install: pip install -r requirements.txt
+#
+# Jetson Nano note:
+#   PyTorch + torchvision must be installed from NVIDIA JetPack wheels:
+#   https://forums.developer.nvidia.com/t/pytorch-for-jetson/72048
+#   Do NOT install torch via pip on Jetson — use the .whl from NVIDIA.
+
+# ── Core inference ────────────────────────────────────────────────────────────
+ultralytics>=8.3.0          # YOLO v8 + v11 (yolo11n-pose)
+torch>=2.0.0                # PyTorch (see Jetson note above)
+torchvision>=0.15.0
+
+# ── Vision & numerics ────────────────────────────────────────────────────────
+opencv-python>=4.8.0        # cv2 — use opencv-python-headless on headless servers
+numpy>=1.24.0
+
+# ── Visualisation & reporting ─────────────────────────────────────────────────
+matplotlib>=3.7.0
+pandas>=2.0.0               # used by training.py for results CSV parsing
+
+# ── Optional — TensorRT (Jetson / GPU workstation) ───────────────────────────
+# tensorrt>=8.5.0           # installed from JetPack / NVIDIA SDK on Jetson
+# pycuda>=2022.1            # required for custom TRT integration
+# Ultralytics handles TRT export internally via model.export(format="engine")
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+tqdm>=4.65.0                # progress bars in preprocessing
